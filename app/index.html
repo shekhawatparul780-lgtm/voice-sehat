@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Sehat</title>
+<style>body{font-family:Arial;padding:20px;max-width:600px;margin:auto;background:#fff7ed}button{padding:14px 20px;font-size:18px;background:#16a34a;color:white;border:none;border-radius:10px} .card{background:white;padding:16px;border-radius:12px;margin-top:16px}</style>
+</head>
+<body>
+<h1>🎙️ Voice Sehat</h1>
+<p>Gaon ke liye voice se health jaankari. Bolo, Suno, Samjho.</p>
+<button onclick="start()">🎙️ Bolo - Bukhar / Pet Dard / Khansi</button>
+<div class="card"><b>Tune bola:</b><p id="sunna">-</p><b>Jawab:</b><p id="jawab">Yahan jawab aayega aur bol ke bhi sunai dega.</p></div>
+<p><b>Kaise chalaye:</b> docker compose up --build, fir http://localhost:8080 kholo</p>
+<script>
+const data={
+"bukhar":"Bukhar me paani zyada piyo. 3 din se zyada bukhar ho to PHC jao aur ASHA didi ko bolo.",
+"pet":"Pet dard me halka khana khao, mirchi kam khao. Dard badhe to turant ASHA didi ko bolo.",
+"khansi":"Khansi me garm paani piyo. 2 hafte se zyada khansi ho to TB jaanch karwao.",
+"sir":"Sir dard me aaram karo, paani piyo. Bahut tez dard ho to doctor ko dikhao."
+};
+function start(){
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){alert("Chrome me kholo");return;}
+const r=new R(); r.lang='hi-IN'; r.start();
+r.onresult=e=>{
+let t=e.results[0][0].transcript.toLowerCase();
+document.getElementById('sunna').innerText=t;
+let ans="Samajh nahi aaya, dobara bolo - Bukhar, Pet Dard ya Khansi bolo.";
+for(let k in data){ if(t.includes(k)) ans=data[k]; }
+document.getElementById('jawab').innerText=ans;
+speechSynthesis.speak(new SpeechSynthesisUtterance(ans));
+}
+}
+</script>
+</body>
+</html>
